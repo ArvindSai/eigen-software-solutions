@@ -41,14 +41,6 @@
           <dd>Your code, your cloud</dd>
         </div>
       </dl>
-
-      <p class="hero-ticker" aria-label="Capabilities at a glance">
-        Agents <span aria-hidden="true">·</span> Tool calling
-        <span aria-hidden="true">·</span> RAG
-        <span aria-hidden="true">·</span> Evals
-        <span aria-hidden="true">·</span> Integrations
-        <span aria-hidden="true">·</span> Full-stack
-      </p>
     </div>
   </div>
 </template>
@@ -136,15 +128,6 @@
   color: var(--muted);
 }
 .fact dd { margin: 0; font-weight: 600; font-size: 15px; }
-
-.hero-ticker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-.hero-ticker span { color: var(--accent); padding: 0 2px; }
 
 @media (max-width: 760px) {
   .hero-facts { grid-template-columns: repeat(2, 1fr); }
