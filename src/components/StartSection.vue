@@ -29,25 +29,9 @@ const OUTCOMES = [
   'Proposal with scope & timeline',
 ]
 
-const TRUST = [
-  {
-    title: 'Never used for training',
-    body: 'Your data, prompts and outputs are never used to train or fine-tune any model — ours or a vendor’s.',
-  },
-  {
-    title: 'Your cloud, your keys',
-    body: 'Systems are deployed into your environment with your model provider accounts wherever possible.',
-  },
-  {
-    title: 'Least-privilege access',
-    body: 'Scoped, revocable credentials for the duration of the engagement only.',
-  },
-  {
-    title: 'NDA by default',
-    body: 'Every engagement starts under NDA. Nothing about your project is shared without permission.',
-  },
-]
-
+// Declutter 2026-11-28: trust cards removed — two points already in the
+// hero facts (Never trained on / Your code, your cloud); the rest added
+// no new information on this page.
 const BUDGETS = ['', 'Under $10k', '$10k – $25k', '$25k – $50k', '$50k – $100k', '$100k+']
 const TIMELINES = ['', 'ASAP', 'Within 1 month', '1–3 months', '3+ months', 'Exploring']
 
@@ -263,13 +247,6 @@ function startOver() {
           </button>
         </div>
       </div>
-
-      <div class="trust-grid">
-        <div v-for="card in TRUST" :key="card.title" class="trust-card">
-          <h3 class="trust-title">{{ card.title }}</h3>
-          <p class="trust-body">{{ card.body }}</p>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -437,32 +414,8 @@ function startOver() {
   max-width: 560px;
 }
 
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.trust-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 24px;
-}
-.trust-title {
-  margin: 0 0 8px;
-  font-size: 16px;
-  font-weight: 650;
-}
-.trust-body {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
 @media (max-width: 760px) {
   .form-card { padding: 24px 20px; }
   .stepper { gap: 16px; flex-wrap: wrap; }
-  .trust-grid { grid-template-columns: 1fr; }
 }
 </style>
