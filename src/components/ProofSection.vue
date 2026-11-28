@@ -1,7 +1,8 @@
 <script setup>
 // Proof section — selected engagements (Build 5).
 // All copy below is verbatim from the preview's Proof section
-// (label, heading, intro, case titles, bodies, pipelines, metrics).
+// (label, heading, intro, case titles, bodies, metrics).
+// Declutter 2026-11-28: pipeline chains removed — body + metrics only.
 // No images or other assets appear in the preview's Proof section,
 // so the section is text-only by design.
 
@@ -11,7 +12,6 @@ const CASES = [
     tag: 'case_01 / Fintech · Series B',
     title: 'Support triage agent with grounded drafting',
     body: 'An agent that classifies every inbound ticket, drafts replies from the help center and escalates anything regulatory to a human.',
-    pipeline: ['Zendesk webhooks', 'Intent classifier', 'Hybrid RAG', 'Approval queue', 'Trace store'],
     metrics: [
       { value: '62%', label: 'tickets auto-drafted' },
       { value: '4.1h → 38m', label: 'median first response' },
@@ -23,7 +23,6 @@ const CASES = [
     tag: 'case_02 / Logistics · Mid-market',
     title: 'Accounts-payable reconciliation pipeline',
     body: 'Document extraction and PO matching wired into NetSuite, with dry-run writes and an exceptions channel for the finance team.',
-    pipeline: ['Drive ingest', 'Vision extraction', 'PO matcher', 'NetSuite API', 'Slack exceptions'],
     metrics: [
       { value: '1,900+', label: 'invoices / month processed' },
       { value: '~120h', label: 'manual work saved monthly' },
@@ -35,7 +34,6 @@ const CASES = [
     tag: 'case_03 / B2B SaaS · Enterprise',
     title: 'Permission-aware internal knowledge engine',
     body: 'Search and Q&A over 40k internal documents that respects source-system permissions and cites every answer.',
-    pipeline: ['Confluence + Drive sync', 'ACL resolver', 'Embeddings + BM25', 'Reranker', 'Eval harness in CI'],
     metrics: [
       { value: '0.93', label: 'recall@5 on golden set' },
       { value: '<1.2s', label: 'p95 answer latency' },
@@ -62,12 +60,6 @@ const CASES = [
           <p class="case-tag">{{ c.tag }}</p>
           <h3 class="case-title">{{ c.title }}</h3>
           <p class="case-body">{{ c.body }}</p>
-
-          <p class="case-pipeline" aria-label="Architecture">
-            <span v-for="(step, i) in c.pipeline" :key="step" class="pipeline-step">
-              {{ step }}<span v-if="i < c.pipeline.length - 1" class="pipeline-arrow" aria-hidden="true"> → </span>
-            </span>
-          </p>
 
           <dl class="case-metrics">
             <div v-for="m in c.metrics" :key="m.label" class="metric">
@@ -138,19 +130,6 @@ const CASES = [
   line-height: 1.65;
   color: var(--muted);
 }
-
-.case-pipeline {
-  margin: 0 0 24px;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-raised);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--text);
-}
-.pipeline-arrow { color: var(--accent); }
 
 .case-metrics {
   display: grid;

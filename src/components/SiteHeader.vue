@@ -28,7 +28,6 @@ function toggleMenu() {
       </router-link>
       <nav class="site-nav" aria-label="Primary">
         <router-link to="/#capabilities">Capabilities</router-link>
-        <router-link to="/#systems">Systems</router-link>
         <router-link to="/#proof">Proof</router-link>
         <router-link to="/#model">Model</router-link>
         <router-link to="/writing" exact-active-class="nav-active">Writing</router-link>
@@ -57,7 +56,6 @@ function toggleMenu() {
       @keydown.escape="menuOpen = false"
     >
       <router-link to="/#capabilities" @click="menuOpen = false">Capabilities</router-link>
-      <router-link to="/#systems" @click="menuOpen = false">Systems</router-link>
       <router-link to="/#proof" @click="menuOpen = false">Proof</router-link>
       <router-link to="/#model" @click="menuOpen = false">Model</router-link>
       <router-link to="/writing" exact-active-class="nav-active" @click="menuOpen = false">Writing</router-link>

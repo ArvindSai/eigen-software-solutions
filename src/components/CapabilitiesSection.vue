@@ -18,7 +18,6 @@
             Agents that plan, call tools and finish multi-step work — with
             guardrails and a human in the loop where it counts.
           </p>
-          <p class="capability-tags">Tool calling <span aria-hidden="true">·</span> Evals</p>
         </article>
 
         <article class="capability">
@@ -28,7 +27,6 @@
             AI wired into the systems you already run — typed tools, dry-run
             modes and full traceability from input to action.
           </p>
-          <p class="capability-tags">Integrations <span aria-hidden="true">·</span> Tool calling</p>
         </article>
 
         <article class="capability">
@@ -38,7 +36,6 @@
             Search and Q&amp;A over your internal documents, grounded in
             sources, permission-aware, and measured against a golden set.
           </p>
-          <p class="capability-tags">RAG <span aria-hidden="true">·</span> Evals</p>
         </article>
 
         <article class="capability">
@@ -48,7 +45,6 @@
             End-to-end products from first prototype to production handover —
             tested, monitored and documented so your team can own them.
           </p>
-          <p class="capability-tags">Full-stack <span aria-hidden="true">·</span> Integrations</p>
         </article>
       </div>
     </div>
@@ -111,15 +107,6 @@
   line-height: 1.65;
   color: var(--muted);
 }
-
-.capability-tags {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-.capability-tags span { color: var(--accent); padding: 0 2px; }
 
 @media (max-width: 760px) {
   .capabilities-grid { grid-template-columns: 1fr; }
