@@ -15,7 +15,7 @@ import StartSection from '../components/StartSection.vue'
   -->
   <section id="hero" aria-label="Hero"><HeroSection /></section>
   <section id="capabilities" aria-label="Capabilities"><CapabilitiesSection /></section>
-  <section id="proof" aria-label="Proof"><ProofSection /></section>
+  <section id="proof" aria-label="Case studies"><ProofSection /></section>
   <section id="model" aria-label="Model"><ModelSection /></section>
   <section id="start" aria-label="Start"><StartSection /></section>
 </template>
