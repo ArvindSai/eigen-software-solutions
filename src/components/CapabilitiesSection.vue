@@ -3,47 +3,50 @@
     <div class="container">
       <p class="section-label">01 // Capabilities</p>
 
-      <h2 class="capabilities-title">Four ways AI becomes infrastructure.</h2>
+      <h2 class="capabilities-title">Four ways I use AI to improve your business.</h2>
 
       <p class="capabilities-intro">
-        Every engagement ships working software into your environment — with
-        tests, monitoring and documentation your team can own.
+        I build working software into your business — not demos. You own
+        the tests, monitoring and documentation.
       </p>
 
       <div class="capabilities-grid">
         <article class="capability">
           <p class="capability-index" aria-hidden="true">01</p>
-          <h3 class="capability-title">Autonomous agents</h3>
+          <h3 class="capability-title">Agents that do the work</h3>
           <p class="capability-body">
-            Agents that plan, call tools and finish multi-step work — with
-            guardrails and a human in the loop where it counts.
+            An agent that handles the repetitive work — triaging customer
+            messages, drafting replies, chasing approvals — with a human in
+            the loop where it counts. Your team handles only the exceptions.
           </p>
         </article>
 
         <article class="capability">
           <p class="capability-index" aria-hidden="true">02</p>
-          <h3 class="capability-title">Enterprise workflow integrations</h3>
+          <h3 class="capability-title">AI wired into your tools</h3>
           <p class="capability-body">
-            AI wired into the systems you already run — typed tools, dry-run
-            modes and full traceability from input to action.
+            I connect AI to the systems you already run — your CRM, help
+            centre, finance tools — so work flows without retyping, with
+            dry-run modes and a full trace of every action.
           </p>
         </article>
 
         <article class="capability">
           <p class="capability-index" aria-hidden="true">03</p>
-          <h3 class="capability-title">Knowledge engines</h3>
+          <h3 class="capability-title">Answers from your own documents</h3>
           <p class="capability-body">
             Search and Q&amp;A over your internal documents, grounded in
-            sources, permission-aware, and measured against a golden set.
+            your sources and permission-aware, so your team gets a cited
+            answer in seconds instead of hunting through files.
           </p>
         </article>
 
         <article class="capability">
           <p class="capability-index" aria-hidden="true">04</p>
-          <h3 class="capability-title">Full-stack AI products</h3>
+          <h3 class="capability-title">Products, prototype to production</h3>
           <p class="capability-body">
-            End-to-end products from first prototype to production handover —
-            tested, monitored and documented so your team can own them.
+            A new tool your customers or team can actually use — from first
+            prototype to production handover, tested and monitored.
           </p>
         </article>
       </div>

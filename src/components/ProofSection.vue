@@ -1,17 +1,17 @@
 <script setup>
-// Proof section — selected engagements (Build 5).
-// All copy below is verbatim from the preview's Proof section
-// (label, heading, intro, case titles, bodies, metrics).
-// Declutter 2026-11-28: pipeline chains removed — body + metrics only.
-// No images or other assets appear in the preview's Proof section,
-// so the section is text-only by design.
+// Case studies section — selected engagements (Build 5).
+// Reframe 2026-11-29: renamed from Proof to Case studies, cards in
+// 3 columns in a row instead of 3 stacked rows, bodies trimmed to
+// one sentence each. All metrics unchanged — no numbers invented.
+// Client names withheld under NDA; architecture and outcomes shared
+// with permission. No images appear in this section by design.
 
 const CASES = [
   {
     id: 'case_01',
     tag: 'case_01 / Fintech · Series B',
-    title: 'Support triage agent with grounded drafting',
-    body: 'An agent that classifies every inbound ticket, drafts replies from the help center and escalates anything regulatory to a human.',
+    title: 'Support triage agent',
+    body: 'An agent that classifies every ticket, drafts replies from the help centre, and escalates anything regulatory to a human.',
     metrics: [
       { value: '62%', label: 'tickets auto-drafted' },
       { value: '4.1h → 38m', label: 'median first response' },
@@ -21,7 +21,7 @@ const CASES = [
   {
     id: 'case_02',
     tag: 'case_02 / Logistics · Mid-market',
-    title: 'Accounts-payable reconciliation pipeline',
+    title: 'Accounts-payable reconciliation',
     body: 'Document extraction and PO matching wired into NetSuite, with dry-run writes and an exceptions channel for the finance team.',
     metrics: [
       { value: '1,900+', label: 'invoices / month processed' },
@@ -32,7 +32,7 @@ const CASES = [
   {
     id: 'case_03',
     tag: 'case_03 / B2B SaaS · Enterprise',
-    title: 'Permission-aware internal knowledge engine',
+    title: 'Internal knowledge engine',
     body: 'Search and Q&A over 40k internal documents that respects source-system permissions and cites every answer.',
     metrics: [
       { value: '0.93', label: 'recall@5 on golden set' },
@@ -46,13 +46,13 @@ const CASES = [
 <template>
   <div class="proof section">
     <div class="container">
-      <p class="section-label">03 // Proof</p>
+      <p class="section-label">03 // Case studies</p>
 
-      <h2 class="proof-title">Architecture that shipped, measured in production.</h2>
+      <h2 class="proof-title">Case studies</h2>
 
       <p class="proof-intro">
-        Selected engagements. Client names withheld under NDA; architecture
-        and outcomes shared with permission.
+        Work that shipped, measured. Client names withheld under NDA;
+        architecture and outcomes shared with permission.
       </p>
 
       <div class="cases">
@@ -96,8 +96,8 @@ const CASES = [
 }
 
 .cases {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -125,7 +125,6 @@ const CASES = [
 
 .case-body {
   margin: 0 0 20px;
-  max-width: 720px;
   font-size: 15px;
   line-height: 1.65;
   color: var(--muted);
@@ -133,8 +132,8 @@ const CASES = [
 
 .case-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 12px;
   margin: 0;
   padding-top: 20px;
   border-top: 1px solid var(--border);
@@ -142,7 +141,7 @@ const CASES = [
 .metric { margin: 0; }
 .metric-value {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--accent);
@@ -154,8 +153,11 @@ const CASES = [
   color: var(--muted);
 }
 
+@media (max-width: 1024px) {
+  .cases { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 760px) {
   .case { padding: 24px; }
-  .case-metrics { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
