@@ -1,7 +1,8 @@
 /* Eigen Software Solutions — global theme (Build 1 skeleton)
    Theme matched to the Lovable preview: dark, engineering-led,
    restrained accent. Refine against the preview in later builds. */
-:root {
+:root,
+:root[data-theme="dark"] {
   --bg: #0a0e0d;
   --bg-raised: #101614;
   --surface: #131a17;
@@ -20,21 +21,21 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Light treatment — follows the OS preference. Dark is the default. */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #fafaf7;
-    --bg-raised: #f0f0ea;
-    --surface: #ffffff;
-    --border: #e2e2da;
-    --text: #16161a;
-    --muted: #5f6156;
-    --accent: #237a35;
-    --accent-dim: #1a5c29;
-    --danger: #b91c1c;
-  }
-  ::selection { color: #ffffff; }
+/* Light treatment — applied when the header toggle (or the early
+   script in index.html) sets data-theme="light" on <html>.
+   With no saved choice, the script follows the OS preference. */
+:root[data-theme="light"] {
+  --bg: #fafaf7;
+  --bg-raised: #f0f0ea;
+  --surface: #ffffff;
+  --border: #e2e2da;
+  --text: #16161a;
+  --muted: #5f6156;
+  --accent: #237a35;
+  --accent-dim: #1a5c29;
+  --danger: #b91c1c;
 }
+:root[data-theme="light"] ::selection { color: #ffffff; }
 
 * { box-sizing: border-box; }
 
