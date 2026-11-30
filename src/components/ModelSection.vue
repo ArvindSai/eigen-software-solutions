@@ -46,6 +46,18 @@ const ROWS = [
           </tbody>
         </table>
       </div>
+
+      <aside class="data-handling" aria-label="How your data is handled">
+        <h3 class="data-handling-title">How your data is handled.</h3>
+        <ul class="data-handling-list">
+          <li>Your data stays in your systems — your cloud, your keys.</li>
+          <li>Never used to train models.</li>
+          <li>Least-privilege access — only what the work needs.</li>
+          <li>Secrets in a vault; sensitive fields masked; access restricted.</li>
+          <li>This site collects nothing — no cookies or tracking yet. A cookie notice goes up if that changes.</li>
+          <li>NDA by default.</li>
+        </ul>
+      </aside>
     </div>
   </div>
 </template>
@@ -112,6 +124,38 @@ const ROWS = [
   color: var(--accent);
 }
 
+.data-handling {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.data-handling-title {
+  margin: 0 0 16px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.data-handling-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.data-handling-list li::before {
+  content: "— ";
+  color: var(--accent);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -127,5 +171,7 @@ const ROWS = [
 @media (max-width: 760px) {
   .model-table th,
   .model-table td { padding: 12px 16px; }
+  .data-handling { padding: 24px; }
+  .data-handling-list { grid-template-columns: 1fr; }
 }
 </style>
