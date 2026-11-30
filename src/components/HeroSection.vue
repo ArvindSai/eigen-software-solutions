@@ -20,7 +20,7 @@
 
       <div class="hero-cta">
         <a href="#start" class="cta-primary">Start a project</a>
-        <a href="#proof" class="cta-secondary">See the proof</a>
+        <a href="#proof" class="cta-secondary">See the case studies</a>
       </div>
 
       <dl class="hero-facts">
