@@ -7,6 +7,19 @@ import { useRoute } from 'vue-router'
 const menuOpen = ref(false)
 const route = useRoute()
 
+// Theme toggle: dark is the default. The early script in index.html
+// already set data-theme from a saved choice or the OS preference;
+// this keeps the button in sync and persists the choice.
+const theme = ref(
+  document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+)
+
+function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  document.documentElement.setAttribute('data-theme', theme.value)
+  try { localStorage.setItem('eigen-theme', theme.value) } catch (e) {}
+}
+
 // Close the menu whenever navigation happens (including hash changes).
 watch(
   () => route.fullPath,
@@ -34,6 +47,16 @@ function toggleMenu() {
         <router-link to="/about" exact-active-class="nav-active">About</router-link>
         <router-link to="/#start" class="nav-cta">Start a project</router-link>
       </nav>
+      <button
+        type="button"
+        class="theme-toggle"
+        :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        :aria-pressed="theme === 'light'"
+        @click="toggleTheme"
+      >
+        <span aria-hidden="true">{{ theme === 'dark' ? '☀' : '☾' }}</span>
+        {{ theme === 'dark' ? 'Light' : 'Dark' }}
+      </button>
       <button
         type="button"
         class="menu-button"
@@ -102,6 +125,22 @@ function toggleMenu() {
   font-weight: 600;
 }
 .nav-cta:hover { background: var(--accent-dim); color: var(--bg) !important; }
+
+.theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-family: var(--font);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--accent); }
 
 .menu-button {
   display: none;
